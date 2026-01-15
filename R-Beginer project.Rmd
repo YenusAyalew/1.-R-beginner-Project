@@ -1,0 +1,183 @@
+---
+title: "Assignment Introduction to R - beginner assignment"
+author: "YENUS IBRAHIM AYALEW + @YenusAyalew"
+date: "`r format(Sys.time(), '%B %d, %Y | %H:%M:%S | %Z')`"
+output:
+  pdf_document:
+    toc: false
+  html_document:
+    code_folding: show
+    df_print: paged
+    highlight: tango
+    number_sections: false
+    theme: cosmo
+    toc: false
+---
+  
+<style>
+div.answer {background-color:#f3f0ff; border-radius: 5px; padding: 20px;}
+</style>
+
+```{r, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE,
+                      eval = TRUE,
+                      error = FALSE,
+                      message = FALSE,
+                      warning = FALSE,
+                      comment = NA)
+```
+
+<!-- Do not forget to input your Github username in the YAML configuration up there --> 
+
+***
+
+```{r, include = T}
+# LOAD THE PACKAGES YOU ARE USING IN THIS CODE CHUNK library(nameofpackage)
+```
+
+
+### Task 1 - Dealing with a numeric vector
+
+
+Consider the following numeric vector.
+
+```{r}
+
+library(knitr)
+library(rmarkdown)
+x <- c(34, 56, 55, 87, NA, 4, 77, NA, 21, NA, 39)
+```
+
+a)  What's the mean of all values? And what's the median?
+
+```{r}
+# 1.1 The mean for for x is
+mean_x <- mean(x, na.rm = TRUE)
+mean_x
+#1.2 The median of x
+
+median_of_x <- median(x, na.rm = TRUE)
+median_of_x
+```
+
+b) What's the variance and the standard deviation of all values?
+
+```{r}
+#2.1 Variance of values
+
+variance_of_X <- var(x, na.rm = TRUE)
+variance_of_X
+
+# 2.2 Standard deviation of x
+
+standarddev_of_x <- sd(x, na.rm = TRUE)
+standarddev_of_x
+```
+
+
+c) Compute the sum of all values in the vector `x`.
+```{r}
+sumation_of_x <- sum(x, na.rm = TRUE)
+sumation_of_x
+
+```
+
+
+d) Create a new vector, `x_std`, that standardizes `x`, i.e. transforms the values in a way that `mean(x_std) = 0` and `sd(x_std) = 1`.
+
+```{r}
+x_std <- (x-mean(x, na.rm = TRUE))/sd(x, na.rm = TRUE)
+x_std
+
+
+
+```
+
+<br>
+
+***
+
+### Task 2 - Dealing with a character vector
+
+Consider the following character vector.
+
+```{r}
+friends <- c("Homer", "Marge", "Bart", "Lisa", "Maggie")
+```
+a) Get the length of the vector.
+
+```{r}
+length(friends)
+```
+b) Extract the first two elements of the vector.
+
+```{r}
+friends[1:2]
+```
+
+c) Extract the second and the last observation from the vector.
+
+```{r}
+friends[c(2,5)]
+```
+
+d) Sort the elements in reverse alphabetic order.
+
+```{r}
+sort(friends, decreasing = TRUE)
+```
+<br>
+
+***
+### Task 3 - A dataset on immigration trips to Ellis Island
+
+
+
+a) Load the dataset `immigration-ellis.tsv` into R, which contains data on immigration to Ellis Island (1918-1922) by trip.
+
+```{r}
+library(tidyverse)
+library(readr)
+Immigration_data <- read_tsv(".//immigration-ellis.tsv")
+Immigration_data
+
+```
+
+b) What is the total number of immigration cases in the dataset?
+
+```{r}
+names(Immigration_data)
+summary(Immigration_data)
+
+total_cases_of_immigration <- sum(Immigration_data$Count, na.rm = TRUE)
+total_cases_of_immigration
+
+```
+
+c) From where did the ship with the most immigrants arrive?
+
+```{r}
+colnames(Immigration_data)
+Immigration_data %>%
+  group_by(Ship, Port) %>%
+  summarise(total_immigrants = sum(Count, na.rm = TRUE), .groups = 'drop') %>%
+  arrange(desc(total_immigrants))
+  
+```
+
+d) How many unique ships (according to the name) are in the dataset?
+
+```{r}
+# the name of the unique ships 
+unique_ships <- Immigration_data %>%
+  distinct(Ship) %>%
+  nrow()
+
+print(unique_ships)
+
+
+```
+<div class = "answer">
+
+
+</div>
